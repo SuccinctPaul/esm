@@ -13,7 +13,10 @@ import torch
 from biotite.structure import AtomArray
 import numpy as np
 from openfold.np.residue_constants import atom_order
-from torch.utils._pytree import tree_map
+try:
+    from torch.utils._pytree import tree_map
+except ImportError:
+    from torch.utils.pytree import tree_map
 
 from language.utilities import pdb_file_to_atomarray
 
